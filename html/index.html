@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/css/bootstrap.min.css">
+    <script src="/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+    <!-- Button to Open the Modal -->
+    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#myModal">
+  Open modal
+</button>
+
+    <!-- The Modal -->
+    <div class="modal" id="myModal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+
+                <!-- Modal Header -->
+                <div class="modal-header">
+                    <h4 class="modal-title">Modal Heading</h4>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+
+                <!-- Modal body -->
+                <div class="modal-body">
+                    <span>Nhập họ và tên : </span>
+                    <input type="name" id="fname"><br><br>
+                    <span>Nhập số điện thoại : </span>
+                    <input type="phone" id="fphone">
+                </div>
+
+                <!-- Modal footer -->
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger">Check</button>
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var checkButton = document.querySelector(".modal-footer .btn-danger:first-child");
+            checkButton.addEventListener("click", function() {
+                var phone = document.getElementById("fphone").value.trim();
+                var isValid = /^\d{10}$/.test(phone);
+                if (isValid) {
+                    console.log("Số điện thoại hợp lệ");
+                } else {
+                    console.log("Số điện thoại không hợp lệ");
+                }
+            });
+        });
+    </script>
+
+
+</body>
+
+</html>
